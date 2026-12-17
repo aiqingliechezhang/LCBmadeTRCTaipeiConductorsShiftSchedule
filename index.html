@@ -21,7 +21,7 @@
   <script>
     // 若已部署 tdx-proxy-worker.js 至 Cloudflare Workers，請將網址填入下方引號內（例如 'https://tra-live.yourname.workers.dev'），
     // 上傳至 GitHub Pages 後，所有主管開啟網頁即可免填金鑰自動同步台鐵即時列車位置與當日運行圖底圖。
-    window.__TDX_WORKER_URL__ = '';
+    window.__TDX_WORKER_URL__ = 'https://tra-live2.mv49rvbn7v.workers.dev';
   </script>
   <style>
     .z-ov-sep td { border-top: 2px solid rgba(148,163,184,.35); }
@@ -340,6 +340,7 @@ function Z_useTdx(isCustomTimeline){
   (0,C.useEffect)(()=>{
     if(!hasCreds)return;
     fetchLive(cfg);
+    if((cfg.workerUrl||``).trim()&&!ttMap.map)fetchTimetable(cfg);
     if(!cfg.autoRefresh)return;
     let id=window.setInterval(()=>{if(!isCustomTimeline)fetchLive(cfg)},60000);
     return()=>window.clearInterval(id);
